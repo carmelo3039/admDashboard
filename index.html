@@ -1,0 +1,335 @@
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - CodzSword</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Overlay para mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="wrapper">
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="d-flex justify-content-between align-items-center p-4">
+        <div class="sidebar-logo">
+          <a href="#">CodzSword</a>
+        </div>
+        <button class="toggle-btn" type="button">
+          <i class="bi bi-chevron-right" id="icon"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-link active" onclick="navigateTo('dashboard', event)">
+          <i class="bi bi-speedometer2"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="sidebar-link" onclick="navigateTo('users', event)">
+          <i class="bi bi-people"></i>
+          <span>Usuários</span>
+        </a>
+        <a href="#" class="sidebar-link" onclick="navigateTo('products', event)">
+          <i class="bi bi-cart3"></i>
+          <span>Produtos</span>
+        </a>
+        <a href="#" class="sidebar-link" onclick="navigateTo('sales', event)">
+          <i class="bi bi-graph-up"></i>
+          <span>Vendas</span>
+        </a>
+        <a href="#" class="sidebar-link" onclick="navigateTo('reports', event)">
+          <i class="bi bi-bar-chart"></i>
+          <span>Relatórios</span>
+        </a>
+        <a href="#" class="sidebar-link" onclick="navigateTo('settings', event)">
+          <i class="bi bi-gear"></i>
+          <span>Configurações</span>
+        </a>
+        <a href="#" class="sidebar-link" onclick="logout()">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Sair</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Top Navbar -->
+      <div class="top-navbar">
+        <!-- Hamburger Mobile -->
+        <button class="hamburger-mobile" id="mobileMenuBtn">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+
+        <div class="search-bar">
+          <i class="bi bi-search"></i>
+          <input type="text" class="form-control" placeholder="Pesquisar...">
+        </div>
+        <div class="user-profile">
+          <!-- Notificações -->
+          <div class="dropdown">
+            <div class="notification-badge" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-bell-fill fs-5 text-muted"></i>
+              <span class="badge bg-danger rounded-pill">3</span>
+            </div>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li class="dropdown-header"><strong>Notificações (3)</strong></li>
+              <li>
+                <div class="notification-item">
+                  <div class="d-flex align-items-center">
+                    <div class="me-3" style="color: #1cc88a;"><i class="bi bi-check-circle-fill fs-4"></i></div>
+                    <div>
+                      <div style="font-weight: 600; font-size: 13px;">Pedido aprovado</div>
+                      <div style="font-size: 12px; color: #858796;">há 5 minutos</div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="notification-item">
+                  <div class="d-flex align-items-center">
+                    <div class="me-3" style="color: #f6c23e;"><i class="bi bi-exclamation-triangle-fill fs-4"></i></div>
+                    <div>
+                      <div style="font-weight: 600; font-size: 13px;">Estoque baixo</div>
+                      <div style="font-size: 12px; color: #858796;">há 1 hora</div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="notification-item">
+                  <div class="d-flex align-items-center">
+                    <div class="me-3" style="color: #4e73df;"><i class="bi bi-person-plus-fill fs-4"></i></div>
+                    <div>
+                      <div style="font-weight: 600; font-size: 13px;">Novo usuário</div>
+                      <div style="font-size: 12px; color: #858796;">há 2 horas</div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item text-center text-primary" href="#">Ver todas</a></li>
+            </ul>
+          </div>
+
+          <!-- Mensagens -->
+          <div class="dropdown">
+            <div class="notification-badge" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-envelope-fill fs-5 text-muted"></i>
+              <span class="badge bg-primary rounded-pill">2</span>
+            </div>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li class="dropdown-header"><strong>Mensagens (2)</strong></li>
+              <li>
+                <div class="notification-item">
+                  <div class="d-flex">
+                    <div class="me-3">
+                      <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">JS</div>
+                    </div>
+                    <div style="flex: 1;">
+                      <div style="font-weight: 600; font-size: 13px;">João Silva</div>
+                      <div style="font-size: 12px; color: #858796;">Olá, preciso de ajuda com...</div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="notification-item">
+                  <div class="d-flex">
+                    <div class="me-3">
+                      <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">MS</div>
+                    </div>
+                    <div style="flex: 1;">
+                      <div style="font-weight: 600; font-size: 13px;">Maria Santos</div>
+                      <div style="font-size: 12px; color: #858796;">Obrigada pelo suporte!</div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item text-center text-primary" href="#">Ver todas</a></li>
+            </ul>
+          </div>
+
+          <!-- Perfil do Usuário -->
+          <div class="dropdown">
+            <div class="d-flex align-items-center" style="cursor: pointer;" data-bs-toggle="dropdown" aria-expanded="false">
+              <div class="user-avatar">AD</div>
+              <div class="ms-2">
+                <div style="font-weight: 600; font-size: 14px;">Admin User</div>
+                <div style="font-size: 12px; color: #858796;">Administrador</div>
+              </div>
+            </div>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" onclick="showProfile()"><i class="bi bi-person me-2"></i>Meu Perfil</a></li>
+              <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Configurações</a></li>
+              <li><a class="dropdown-item" href="#"><i class="bi bi-question-circle me-2"></i>Ajuda</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Sair</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Cards -->
+      <div class="dashboard-cards">
+        <div class="stat-card blue" onclick="showDetails('Receita Total', 'R$ 45.890')" style="cursor: pointer;">
+          <div class="stat-icon">
+            <i class="bi bi-currency-dollar"></i>
+          </div>
+          <div class="stat-title">Receita Total</div>
+          <div class="stat-value">R$ 45.890</div>
+        </div>
+
+        <div class="stat-card green" onclick="showDetails('Vendas', '328 vendas')" style="cursor: pointer;">
+          <div class="stat-icon">
+            <i class="bi bi-cart-check"></i>
+          </div>
+          <div class="stat-title">Vendas</div>
+          <div class="stat-value">328</div>
+        </div>
+
+        <div class="stat-card orange" onclick="showDetails('Usuários', '1.254 usuários')" style="cursor: pointer;">
+          <div class="stat-icon">
+            <i class="bi bi-people"></i>
+          </div>
+          <div class="stat-title">Usuários</div>
+          <div class="stat-value">1.254</div>
+        </div>
+
+        <div class="stat-card red" onclick="showDetails('Pendências', '23 itens pendentes')" style="cursor: pointer;">
+          <div class="stat-icon">
+            <i class="bi bi-exclamation-triangle"></i>
+          </div>
+          <div class="stat-title">Pendências</div>
+          <div class="stat-value">23</div>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="chart-section">
+        <div class="chart-card">
+          <div class="chart-title">Vendas nos Últimos 6 Meses</div>
+          <div class="chart-container">
+            <canvas id="salesChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">Categorias Mais Vendidas</div>
+          <div class="chart-container">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="recent-activity">
+        <div class="chart-card">
+          <div class="chart-title">Atividades Recentes</div>
+
+          <div class="activity-item">
+            <div class="activity-icon" style="background: rgba(28,200,138,0.1); color: #1cc88a;">
+              <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <div>
+              <div style="font-weight: 600;">Nova venda realizada</div>
+              <div style="font-size: 13px; color: #858796;">Pedido #2547 - há 5 minutos</div>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon" style="background: rgba(78,115,223,0.1); color: #4e73df;">
+              <i class="bi bi-person-plus-fill"></i>
+            </div>
+            <div>
+              <div style="font-weight: 600;">Novo usuário cadastrado</div>
+              <div style="font-size: 13px; color: #858796;">João Silva - há 12 minutos</div>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon" style="background: rgba(246,194,62,0.1); color: #f6c23e;">
+              <i class="bi bi-exclamation-circle-fill"></i>
+            </div>
+            <div>
+              <div style="font-weight: 600;">Estoque baixo</div>
+              <div style="font-size: 13px; color: #858796;">Produto XYZ - há 1 hora</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para Detalhes -->
+  <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="detailsModalLabel">Detalhes</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="modalBody">
+          <!-- Conteúdo dinâmico -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+          <button type="button" class="btn btn-primary">Ver Relatório Completo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Perfil -->
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="profileModalLabel">Meu Perfil</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="text-center mb-4">
+            <div class="user-avatar mx-auto" style="width: 80px; height: 80px; font-size: 32px;">AD</div>
+            <h5 class="mt-3">Admin User</h5>
+            <p class="text-muted">admin@codzsword.com</p>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input type="text" class="form-control" value="Admin User">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" value="admin@codzsword.com">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Cargo</label>
+            <input type="text" class="form-control" value="Administrador">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary">Salvar Alterações</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
